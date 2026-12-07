@@ -304,6 +304,7 @@ section[id],main[id],div[id="main"]{scroll-margin-top:104px}
 /* footer */
 .site-foot{background:var(--teal-dark);color:#e6f0ed;margin-top:64px;padding:40px 0;font-size:.9rem;border-top:4px solid var(--amber)}
 .foot-grid{display:grid;grid-template-columns:2fr 1fr;gap:30px}
+.foot-grid > div:only-child{grid-column:1 / -1;max-width:74ch}
 .site-foot p{color:#C9E3F7;margin:6px 0 0}
 
 @media (max-width:900px){
