@@ -17,7 +17,11 @@
 <meta property="og:description" content="Ask a question in plain language. Answers come only from the CLERC Center corpus, with the page cited so you can check it.">
 <meta property="og:url" content="https://claytonvlawson.github.io/clerc-resource-guide/">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23008080'/%3E%3Ctext x='8' y='12' font-family='Tahoma' font-size='11' font-weight='bold' fill='%23ffd700' text-anchor='middle'%3ECL%3C/text%3E%3C/svg%3E">
+<!-- Palette and mark from the Clerc Center 2024 branding guidelines:
+     Clerc Center Blue #1167B1, navy #002A47, red #C13E25, buff #FFBB43,
+     deep sky #2E9BE5, light blue #b6e0ff, neutrals #EFF2F4 / #FFE3C7.
+     The window chrome stays AIM/Win95 in shape; only the colors are branded. -->
+<link rel="icon" href="assets/brand/clerc-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/aim.css">
 <style>
   /* The AIM chrome is reused verbatim from the Parent Advisor page; these are
@@ -52,7 +56,8 @@
     <div class="titlebar"><span class="tb-title" id="signonTitle">Sign On</span></div>
     <div class="body">
       <div class="brand">
-        <span class="word"><span>CLERC Guide</span><br>Online</span>
+        <img class="brand-logo-full" src="assets/brand/clerc-logo-stacked.png" alt="CLERC Center at Gallaudet" width="230" height="135">
+        <div class="word"><span>CLERC Guide</span><br>Online</div>
       </div>
       <label for="snInput">ScreenName</label>
       <input id="snInput" value="VisitingEducator" maxlength="16" autocomplete="off" spellcheck="false">
@@ -70,7 +75,7 @@
 <!-- ============ IM WINDOW ============ -->
 <section id="imwin" class="window outset" aria-label="Conversation with CLERC Guide">
   <div class="titlebar">
-    <span class="tb-title">CLERC Guide &ndash; Instant Message</span>
+    <span class="tb-title"><img class="tb-logo" src="assets/brand/clerc-mark.svg" alt="" width="16" height="16" aria-hidden="true">CLERC Guide &ndash; Instant Message</span>
     <span class="tb-btns">
       <button class="tb-btn" type="button" id="winMin" aria-label="Minimize the conversation">&minus;</button>
       <button class="tb-btn" type="button" id="winMax" aria-label="Maximize the conversation">&#9633;</button>
@@ -119,7 +124,10 @@
   <button type="button" role="menuitem" data-act="signoff">Sign Off</button>
 </div>
 
-<div id="credit">Sources: CLERC Center documents, cited to the page.<br>Built by Clayton Lawson.</div>
+<div id="credit">Sources: <a href="https://clerccenter.gallaudet.edu/">CLERC Center</a> documents, cited to the page.<br>
+Clerc Center logo and colors used per the Clerc Center branding guidelines.<br>
+This guide is an independent prototype and is not an official Clerc Center product.<br>
+Built by Clayton Lawson.</div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/chat.js"></script>

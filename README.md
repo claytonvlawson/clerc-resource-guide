@@ -36,6 +36,35 @@ never be cited.
 - The page carries its own CSP in a meta tag, because GitHub Pages cannot send
   headers. `connect-src` names the funnel host; anything else is refused.
 
+## Branding
+
+The palette and marks come from the Clerc Center 2024 branding guidelines
+(`clerccenter.gallaudet.edu/clerc-center/2024branding-guidelines/` and its
+`.../downloads/` page):
+
+| Token | Hex | Use |
+|---|---|---|
+| Clerc Center Blue | `#1167B1` | title bar, links, buttons |
+| Navy | `#002A47` | the retro desktop, guide header |
+| Clerc Center Red | `#C13E25` | the guide's own name in the transcript |
+| Buff | `#FFBB43` | underline under the logo, hover accent |
+| Deep Sky Blue | `#2E9BE5` | title bar gradient end |
+| Light Blue | `#b6e0ff` | tints, secondary text on navy |
+| Neutrals | `#EFF2F4`, `#FFE3C7` | window chrome, toasts |
+
+`assets/brand/` holds three files taken from that downloads page: the stacked
+`ClercCenterLogo` PNG (blue wordmark, used on the white sign-on card), the
+inverse `@2x` wordmark (white, used on the navy desktop), and the multicolor
+"C" mark SVG (favicon, title bar, guide header).
+
+The logo and colors are used per those guidelines. This guide is an independent
+prototype; it is not a Clerc Center product and the mark is not a claim of
+endorsement. The site says so under the chat window.
+
+The host serves the download page and the image files behind a WAF that answers
+`403` to scripted requests, so the three assets were taken from Wayback Machine
+copies of the same URLs and are archived here byte for byte.
+
 ## Rebuilding
 
 The site is generated from the vault and index in `~/clerc-advisor`:

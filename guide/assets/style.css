@@ -1,19 +1,21 @@
 :root{
-  --ink:#14201f;
-  --ink-soft:#3f4d4a;
+  --ink:#0E1B26;
+  --ink-soft:#3E4C57;
   --paper:#fbfaf6;
   --paper-2:#f3f1e9;
   --card:#ffffff;
-  --teal:#0b4f4a;
-  --teal-dark:#073b37;
-  --teal-tint:#e3efec;
-  --amber:#8a3f00;
-  --amber-bg:#fff3d6;
-  --amber-border:#b46a12;
+  /* Clerc Center 2024 palette: Blue #1167B1, navy #002A47, red #C13E25,
+     buff #FFBB43, deep sky #2E9BE5, light blue #b6e0ff. */
+  --teal:#1167B1;
+  --teal-dark:#002A47;
+  --teal-tint:#e8f1fa;
+  --amber:#8a3b12;
+  --amber-bg:#FFE3C7;
+  --amber-border:#CC541F;
   --line:#c9c6ba;
   --line-soft:#e2dfd4;
-  --focus:#0b57d0;
-  --danger:#8c1d18;
+  --focus:#1167B1;
+  --danger:#801730;
   --radius:10px;
   --wrap:1180px;
   --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -43,10 +45,11 @@ p{margin:0 0 1em}
 .site-head{background:var(--teal-dark);color:#fff;border-bottom:4px solid var(--amber)}
 .head-inner{display:flex;align-items:center;gap:28px;min-height:78px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;margin-right:auto}
-.brand-mark{display:grid;place-items:center;width:44px;height:44px;border:2px solid #fff;border-radius:8px;font-weight:800;font-family:var(--serif);font-size:1.1rem}
+.brand-mark{display:grid;place-items:center;width:46px;height:44px;flex:0 0 auto}
+.brand-mark img{display:block;width:44px;height:auto}
 .brand-text{display:flex;flex-direction:column;line-height:1.15}
 .brand-text strong{font-size:1.02rem}
-.brand-text small{color:#cfe3df;font-size:.76rem}
+.brand-text small{color:#C9E3F7;font-size:.76rem}
 .main-nav{display:flex;gap:6px;flex-wrap:wrap}
 .main-nav a{color:#fff;text-decoration:none;padding:9px 11px;border-radius:6px;font-weight:600;font-size:.94rem}
 .main-nav a:hover{background:rgba(255,255,255,.12)}
