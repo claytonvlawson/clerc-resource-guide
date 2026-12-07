@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- GitHub Pages cannot send response headers, so the policy ships in the
+     document. connect-src names the answer service on the Jetson funnel; a
+     meta policy cannot carry frame-ancestors, which is the one protection the
+     header would have had. app.py and the local test server send the same
+     policy as a header. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://jetson.tail155e26.ts.net; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="CLERC Guide answers questions about deaf education from 306 CLERC Center documents, and cites the page behind every answer.">
+<title>CLERC Guide: cited answers from the CLERC Center corpus</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LearnWithClay">
+<meta property="og:title" content="CLERC Guide: cited answers from 306 CLERC Center documents">
+<meta property="og:description" content="Ask a question in plain language. Answers come only from the CLERC Center corpus, with the page cited so you can check it.">
+<meta property="og:url" content="https://claytonvlawson.github.io/clerc-resource-guide/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23008080'/%3E%3Ctext x='8' y='12' font-family='Tahoma' font-size='11' font-weight='bold' fill='%23ffd700' text-anchor='middle'%3ECL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/aim.css">
+<style>
+  /* The AIM chrome is reused verbatim from the Parent Advisor page; these are
+     the only additions this page needs. */
+  body { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: 100%; }
+  #imwin { position: relative !important; left: auto !important; top: auto !important; margin: 24px auto 70px; max-width: 720px; width: calc(100% - 32px); }
+  #signon .brand .word { font-size: 18px; }
+  #signon .dialog { width: 330px; }
+  .transcript { min-height: 320px; }
+  .chips .lbl { display: block; margin-bottom: 2px; }
+  #status { min-height: 15px; }
+  .mline .answer p { margin: 0 0 6px; }
+  .mline .answer p:last-child { margin-bottom: 0; }
+  .mline .answer .marker { font-size: 10px; vertical-align: super; line-height: 1; text-decoration: none; }
+  .cites li { line-height: 1.4; margin-bottom: 3px; }
+  .cites .pg { color: #555; }
+  .cites .pdf { margin-left: 4px; }
+  .decline { color: #8b0000; }
+  .closest { margin-top: 6px; }
+  .closest ul { padding-left: 18px; }
+  .browse-line { margin: 0 4px 5px; }
+  #startmenu button.browse-only { justify-content: flex-start; }
+</style>
+</head>
+<body>
+
+<h1 class="sr-only">CLERC Guide: a grounded question-and-answer assistant over 306 CLERC Center documents</h1>
+
+<!-- ============ SIGN ON ============ -->
+<div id="signon">
+  <div class="dialog outset" role="dialog" aria-modal="true" aria-labelledby="signonTitle">
+    <div class="titlebar"><span class="tb-title" id="signonTitle">Sign On</span></div>
+    <div class="body">
+      <div class="brand">
+        <span class="word"><span>CLERC Guide</span><br>Online</span>
+      </div>
+      <label for="snInput">ScreenName</label>
+      <input id="snInput" value="VisitingEducator" maxlength="16" autocomplete="off" spellcheck="false">
+      <label for="pwInput">Password</label>
+      <input id="pwInput" type="password" value="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" readonly aria-describedby="pwNote">
+      <span id="pwNote" class="sr-only">This preview does not use a password.</span>
+      <div class="row">
+        <span class="ver">Version: 1.0</span>
+        <button class="btn3d" id="signOnBtn" type="button" style="font-weight:bold;padding:4px 22px;">Sign On</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ IM WINDOW ============ -->
+<section id="imwin" class="window outset" aria-label="Conversation with CLERC Guide">
+  <div class="titlebar">
+    <span class="tb-title">CLERC Guide &ndash; Instant Message</span>
+    <span class="tb-btns">
+      <button class="tb-btn" type="button" id="winMin" aria-label="Minimize the conversation">&minus;</button>
+      <button class="tb-btn" type="button" id="winMax" aria-label="Maximize the conversation">&#9633;</button>
+      <button class="tb-btn" type="button" id="winClose" aria-label="Sign off">&#10005;</button>
+    </span>
+  </div>
+
+  <div class="transcript inset" id="chatTranscript" role="log" aria-live="polite" aria-relevant="additions">
+    <div class="mline"><span class="who who-adv">CLERC Guide:</span>
+      <span class="sys">online. I answer only from the 306 CLERC Center documents in this corpus, and I cite the page behind every claim.</span>
+    </div>
+  </div>
+
+  <div class="chips inset">
+    <span class="lbl">People are asking about:</span>
+    <button class="chip" type="button">What is ASL-English sandwiching supposed to look like in grades 3-5?</button>
+    <button class="chip" type="button">How do Deaf teachers differ from hearing teachers in getting students' attention?</button>
+    <button class="chip" type="button">What does transition readiness mean for a deaf or hard of hearing student?</button>
+    <button class="chip" type="button">What should IFSP outcomes look like for infants and toddlers who are deaf or hard of hearing?</button>
+  </div>
+
+  <div class="toolbar">
+    <button class="tbtn" type="button" id="btnClear" title="Clear conversation" aria-label="Clear conversation" style="width:auto;padding:0 6px;">Clear</button>
+    <button class="tbtn" type="button" id="btnCopy" title="Copy conversation" aria-label="Copy conversation" style="width:auto;padding:0 6px;">Copy</button>
+    <span class="browse-line"><a href="guide/index.html">Browse all 306 documents &rarr;</a></span>
+  </div>
+
+  <div class="inputrow">
+    <div id="chatInput" contenteditable="true" role="textbox" aria-label="Ask a question about deaf education documents" aria-multiline="true" data-placeholder="Ask a question the way you would type it..."></div>
+    <button class="btn3d" id="sendBtn" type="button">Send</button>
+  </div>
+  <p id="status" role="status" aria-live="polite" style="margin:0 6px 4px;font-style:italic;color:#444;"></p>
+</section>
+
+<!-- ============ TASKBAR ============ -->
+<div id="taskbar">
+  <button class="btn3d" id="startBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="startmenu">Start</button>
+  <button class="task-item active" type="button" id="taskIM">CLERC Guide</button>
+  <button class="btn3d" id="clock" type="button" aria-label="Clock">--:--</button>
+</div>
+<div id="startmenu" role="menu" aria-label="Start menu">
+  <button type="button" role="menuitem" data-act="ask">Ask a question</button>
+  <button type="button" role="menuitem" data-act="browse">Browse the documents</button>
+  <div class="sep"></div>
+  <button type="button" role="menuitem" data-act="about">About this corpus</button>
+  <button type="button" role="menuitem" data-act="signoff">Sign Off</button>
+</div>
+
+<div id="credit">Sources: CLERC Center documents, cited to the page.<br>Built by Clayton Lawson.</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/chat.js"></script>
+</body>
+</html>
