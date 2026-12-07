@@ -301,11 +301,15 @@ section[id],main[id],div[id="main"]{scroll-margin-top:104px}
 .spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* footer */
-.site-foot{background:var(--teal-dark);color:#e6f0ed;margin-top:64px;padding:40px 0;font-size:.9rem;border-top:4px solid var(--amber)}
-.foot-grid{display:grid;grid-template-columns:2fr 1fr;gap:30px}
-.foot-grid > div:only-child{grid-column:1 / -1;max-width:74ch}
-.site-foot p{color:#C9E3F7;margin:6px 0 0}
+/* footer: Clerc Center site footer */
+.site-foot{background:var(--teal-dark);color:#fff;margin-top:64px;padding:48px 24px 26px;font-size:.9rem;border-top:4px solid var(--amber)}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;max-width:880px;margin:0 auto;text-align:center}
+.foot-h{font-family:var(--sans);font-size:.86rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:#fff;margin:0 0 14px}
+.foot-col ul{list-style:none;margin:0;padding:0}
+.foot-col li{margin-bottom:9px}
+.foot-col a{color:#C9E3F7;text-decoration:none}
+.foot-col a:hover{color:#fff;text-decoration:underline;text-underline-offset:.18em}
+.foot-copy{max-width:880px;margin:34px auto 0;text-align:center;color:#9fc4dd;font-size:.8rem}
 
 @media (max-width:900px){
   .hero-grid,.doc-layout{grid-template-columns:1fr;gap:28px}
@@ -315,6 +319,7 @@ section[id],main[id],div[id="main"]{scroll-margin-top:104px}
   .head-inner{gap:14px}
   .main-nav{order:3;width:100%;overflow-x:auto;padding-bottom:4px}
   .site-head{position:static}
+  .foot-grid{grid-template-columns:1fr;gap:28px}
 }
 @media (max-width:560px){
   body{font-size:1rem}
